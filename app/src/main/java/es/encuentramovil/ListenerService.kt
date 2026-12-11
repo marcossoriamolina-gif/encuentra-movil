@@ -51,6 +51,9 @@ class ListenerService : Service() {
             private set
         @Volatile var isAlarmOn = false
             private set
+        /** Nivel actual del micrófono, 0..100, para el medidor de la pantalla. */
+        @Volatile var micLevel = 0
+            private set
         var listener: Listener? = null
 
         /** Ajustes en vivo, para no tener que reiniciar el servicio. */
@@ -173,6 +176,7 @@ class ListenerService : Service() {
             while (running) {
                 val n = rec.read(buf, 0, FRAME)
                 if (n <= 0) continue
+                micLevel = levelOf(buf, n)
                 if (isAlarmOn) { // no escuchamos nuestra propia alarma
                     detector.reset()
                     continue
@@ -182,9 +186,17 @@ class ListenerService : Service() {
                 }
             }
         } finally {
+            micLevel = 0
             rec.stop()
             rec.release()
         }
+    }
+
+    private fun levelOf(buf: ShortArray, n: Int): Int {
+        var peak = 1
+        for (i in 0 until n) peak = maxOf(peak, kotlin.math.abs(buf[i].toInt()))
+        val db = 20 * kotlin.math.log10(peak / 32768.0) // -90..0
+        return ((db + 60) / 60 * 100).toInt().coerceIn(0, 100)
     }
 
     // ---------- Alarma ----------
@@ -192,7 +204,11 @@ class ListenerService : Service() {
     private fun startAlarm() {
         if (isAlarmOn) return
         isAlarmOn = true
-        alarm.start()
+        try {
+            alarm.start()
+        } catch (e: Exception) {
+            android.util.Log.e("EncuentraMovil", "No se pudo hacer sonar la alarma", e)
+        }
         getSystemService(NotificationManager::class.java).notify(NOTIF_ID, alarmNotification())
         main.postDelayed(autoStop, ALARM_TIMEOUT_MS)
         notifyState()

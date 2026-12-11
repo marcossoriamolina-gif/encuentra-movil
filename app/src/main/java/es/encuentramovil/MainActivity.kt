@@ -6,6 +6,9 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.widget.ProgressBar
 import android.widget.Button
 import android.widget.RadioGroup
 import android.widget.SeekBar
@@ -21,6 +24,14 @@ class MainActivity : Activity(), ListenerService.Listener {
     private lateinit var sensLabel: TextView
     private lateinit var sensitivity: SeekBar
     private lateinit var clapsGroup: RadioGroup
+    private lateinit var level: ProgressBar
+    private val handler = Handler(Looper.getMainLooper())
+    private val levelUpdater = object : Runnable {
+        override fun run() {
+            level.progress = ListenerService.micLevel
+            handler.postDelayed(this, 100)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +43,7 @@ class MainActivity : Activity(), ListenerService.Listener {
         sensLabel = findViewById(R.id.sensLabel)
         sensitivity = findViewById(R.id.sensitivity)
         clapsGroup = findViewById(R.id.clapsGroup)
+        level = findViewById(R.id.level)
 
         sensitivity.progress = Settings.sensitivity(this)
         clapsGroup.check(if (Settings.claps(this) == 3) R.id.claps3 else R.id.claps2)
@@ -63,10 +75,12 @@ class MainActivity : Activity(), ListenerService.Listener {
         super.onResume()
         ListenerService.listener = this
         onStateChanged()
+        handler.post(levelUpdater)
     }
 
     override fun onPause() {
         ListenerService.listener = null
+        handler.removeCallbacks(levelUpdater)
         super.onPause()
     }
 

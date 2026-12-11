@@ -34,9 +34,13 @@ class AlarmPlayer(private val context: Context) {
         isPlaying = true
 
         previousVolume = audio.getStreamVolume(AudioManager.STREAM_ALARM)
-        audio.setStreamVolume(
-            AudioManager.STREAM_ALARM, audio.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0
-        )
+        try {
+            audio.setStreamVolume(
+                AudioManager.STREAM_ALARM, audio.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0
+            )
+        } catch (e: Exception) {
+            previousVolume = -1 // algunos móviles no dejan tocar el volumen (No molestar)
+        }
 
         val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
             ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_RINGTONE)
@@ -77,7 +81,7 @@ class AlarmPlayer(private val context: Context) {
         tone = null
         vibrator?.cancel()
         if (previousVolume >= 0) {
-            audio.setStreamVolume(AudioManager.STREAM_ALARM, previousVolume, 0)
+            try { audio.setStreamVolume(AudioManager.STREAM_ALARM, previousVolume, 0) } catch (_: Exception) {}
             previousVolume = -1
         }
     }
