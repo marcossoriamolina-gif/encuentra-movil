@@ -1,0 +1,80 @@
+W/ActivityManager(  563): Slow operation: 209ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 209ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 211ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 191ms so far, now at startProcess: asking zygote to start proc
+W/ActivityManager(  563): Slow operation: 201ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  563): Slow operation: 221ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 221ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 221ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 221ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 89ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+W/ActivityManager(  563): Slow operation: 90ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+W/ActivityManager(  563): Slow operation: 85ms so far, now at startProcess: done creating new process record
+W/ActivityManager(  563): Slow operation: 85ms so far, now at startProcess: stepping in to startProcess
+W/ActivityManager(  563): Slow operation: 85ms so far, now at startProcess: done starting proc!
+W/ActivityManager(  563): Slow operation: 64ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Service lookup failed: association not allowed between packages com.google.android.as.oss and com.google.android.gms
+W/ActivityManager(  563): Slow operation: 118ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+W/ActivityManager(  563): Slow operation: 127ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+W/ActivityManager(  563): Slow operation: 127ms so far, now at finishAttachApplicationInner: after updateOomAdjLocked
+W/ActivityManager(  563): Slow operation: 101ms so far, now at attachApplicationLocked: before bindApplication
+W/ActivityManager(  563): Slow operation: 124ms so far, now at attachApplicationLocked: immediately before bindApplication
+W/ActivityManager(  563): Slow operation: 259ms so far, now at attachApplicationLocked: immediately after bindApplication
+W/ActivityManager(  563): Slow operation: 312ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+W/ActivityManager(  563): Slow operation: 313ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+W/ActivityManager(  563): Slow operation: 71ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+W/ActivityManager(  563): Slow operation: 97ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 105ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 112ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 112ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 58ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+W/ActivityManager(  563): Slow operation: 61ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+W/ActivityManager(  563): Slow operation: 99ms so far, now at startProcess: done starting proc!
+W/ActivityManager(  563): Slow operation: 77ms so far, now at startProcess: asking zygote to start proc
+W/ActivityManager(  563): Slow operation: 111ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  563): Slow operation: 155ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 155ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 155ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 155ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 64ms so far, now at startProcess: getting gids from package manager
+W/ActivityManager(  563): Slow operation: 64ms so far, now at startProcess: building args
+W/ActivityManager(  563): Slow operation: 73ms so far, now at startProcess: done starting proc!
+W/ActivityManager(  563): Slow operation: 67ms so far, now at startProcess: asking zygote to start proc
+W/ActivityManager(  563): Slow operation: 79ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  563): Slow operation: 80ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 81ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 81ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 82ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Scheduling restart of crashed service com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService in 10000ms for connection
+W/ActivityManager(  563): Scheduling restart of crashed service com.google.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService in 29990ms for connection
+W/ActivityManager(  563): pid 563 system sent binder code 1 with flags 1 to frozen apps and got error -32
+W/ActivityManager(  563): Slow operation: 67ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+W/ActivityManager(  563): Slow operation: 68ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+E/ActivityManager(  563): Unable to freeze binder for 2612: -11
+W/ActivityManager(  563): finishReceiver: no app for android.os.BinderProxy@a64f1a
+E/ActivityManager(  563): Unable to freeze binder for 3027: -11
+W/ActivityManager(  563): Slow operation: 63ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 63ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 63ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 63ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 68ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  563): Slow operation: 100ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 100ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 100ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 100ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 165ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 165ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 166ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 166ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 77ms so far, now at startProcess: asking zygote to start proc
+W/ActivityManager(  563): Slow operation: 89ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  563): Slow operation: 89ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 89ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 89ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 90ms so far, now at startProcess: done updating pids map
+W/ActivityManager(  563): Slow operation: 72ms so far, now at startProcess: asking zygote to start proc
+W/ActivityManager(  563): Slow operation: 92ms so far, now at startProcess: returned from zygote!
+W/ActivityManager(  563): Slow operation: 107ms so far, now at startProcess: done updating battery stats
+W/ActivityManager(  563): Slow operation: 107ms so far, now at startProcess: building log message
+W/ActivityManager(  563): Slow operation: 107ms so far, now at startProcess: starting to update pids map
+W/ActivityManager(  563): Slow operation: 107ms so far, now at startProcess: done updating pids map
