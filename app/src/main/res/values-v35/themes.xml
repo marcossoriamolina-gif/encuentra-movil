@@ -1,6 +1,0 @@
-<resources>
-    <!-- Android 15+: no dibujar la pantalla por debajo de la barra superior -->
-    <style name="AppTheme" parent="@android:style/Theme.Material.Light.DarkActionBar">
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
-    </style>
-</resources>

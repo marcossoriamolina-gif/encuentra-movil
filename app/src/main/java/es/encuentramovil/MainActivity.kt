@@ -8,6 +8,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.View
+import android.view.WindowInsets
 import android.widget.ProgressBar
 import android.widget.Button
 import android.widget.RadioGroup
@@ -36,6 +38,7 @@ class MainActivity : Activity(), ListenerService.Listener {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        fitToSystemBars()
         status = findViewById(R.id.status)
         lastClap = findViewById(R.id.lastClap)
         toggle = findViewById(R.id.toggle)
@@ -82,6 +85,42 @@ class MainActivity : Activity(), ListenerService.Listener {
         ListenerService.listener = null
         handler.removeCallbacks(levelUpdater)
         super.onPause()
+    }
+
+    /**
+     * La app se dibuja de borde a borde en todas las versiones (en Android 15 es obligatorio),
+     * y aquí dejamos sitio para la barra de estado arriba y la de navegación abajo.
+     */
+    private fun fitToSystemBars() {
+        val root = findViewById<View>(R.id.root)
+        val header = findViewById<View>(R.id.header)
+        if (Build.VERSION.SDK_INT >= 30) {
+            window.setDecorFitsSystemWindows(false)
+        } else {
+            @Suppress("DEPRECATION")
+            root.systemUiVisibility = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+                View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+        }
+        @Suppress("DEPRECATION")
+        window.statusBarColor = 0xFF212121.toInt()
+        val pad = (16 * resources.displayMetrics.density).toInt()
+        root.setOnApplyWindowInsetsListener { _, insets ->
+            val top: Int
+            val bottom: Int
+            if (Build.VERSION.SDK_INT >= 30) {
+                val bars = insets.getInsets(WindowInsets.Type.systemBars())
+                top = bars.top
+                bottom = bars.bottom
+            } else {
+                @Suppress("DEPRECATION")
+                top = insets.systemWindowInsetTop
+                @Suppress("DEPRECATION")
+                bottom = insets.systemWindowInsetBottom
+            }
+            header.setPadding(header.paddingLeft, top + pad, header.paddingRight, pad)
+            root.setPadding(0, 0, 0, bottom)
+            insets
+        }
     }
 
     private fun applySettings() {
